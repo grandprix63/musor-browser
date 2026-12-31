@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src resource: chrome: 'self'; font-src resource: chrome: 'self'; style-src resource: chrome: 'self'; script-src resource: chrome: 'self'; form-action https://duckduckgo.com; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>New tab</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="page.css">
+<script defer src="page.js"></script>
+</head>
+<body>
+<header><div class="brand"><img src="mark.svg" alt="">MUSOR <span>BROWSER</span></div>
+<div class="topright"><button id="openSetup" aria-haspopup="dialog">Gang setup</button><div class="date"><span id="day"></span><time id="clock"></time></div></div></header>
+<main>
+  <div class="hero"><img src="crew.png" alt="George Russell, Tux the penguin and Weston McKennie"></div>
+  <h1>MUSOR<span>.</span></h1>
+  <button id="motto" title="Get another gang line" aria-label="Next gang line"><b id="speaker"></b><span id="line"></span></button>
+  <div class="controls" role="group" aria-label="Search mode">
+    <button id="web" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Web</button>
+    <button id="ask" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 13a5 5 0 0 1-5 5h-5l-5 3v-4a5 5 0 0 1-3-4V9a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5Z"/><path d="M8 11h.1m4 0h.1m4 0h.1"/></svg>Ask the gang</button>
+  </div>
+  <form id="search" action="https://duckduckgo.com/" method="get" autocomplete="off">
+    <svg class="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input type="text" id="q" name="q" aria-label="Search DuckDuckGo or enter a website" maxlength="2048" required placeholder="Search DuckDuckGo or enter a website" spellcheck="false">
+    <button type="submit" id="go" aria-label="Go"><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  </form>
+  <section id="crew" hidden>
+    <div class="options" aria-label="Gang member">
+      <button data-who="0" aria-pressed="false">George Russell</button>
+      <button data-who="1" aria-pressed="true">Tux</button>
+      <button data-who="2" aria-pressed="false">Weston McKennie</button>
+    </div>
+    <div class="answer" aria-live="polite"><b id="name"></b><span id="reply"></span></div>
+    <div class="examples"><button>120 mph to km/h</button><button>Roll a d20</button><button>15% of 80</button><button>Tell a joke</button><button>Hype me up</button><button>Roast me</button><button id="secret">Box box</button></div>
+    <button id="fallback" hidden>Search the web with DuckDuckGo ↗</button>
+    <p>Scripted characters · Answers stay on this device</p>
+  </section>
+  <nav id="sites" aria-label="Shortcuts"></nav>
+</main>
+<footer><span><i></i> <span id="edition">PEAK REBELLION</span></span><button id="tune"><svg viewBox="0 0 24 24"><path d="M4 8h6m4 0h6M4 16h10m4 0h2"/><circle cx="12" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg>Customise</button></footer>
+<button id="activated" hidden aria-label="Dismiss launch message"><strong>Peak Rebellion activated</strong><span id="signature" role="status"></span></button>
+<dialog id="settings">
+  <form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <h2>YOUR TAB. YOUR RULES<span>.</span></h2>
+  <button id="replay">Gang setup &amp; browser import ↗</button>
+  <label><input id="peak" type="checkbox"> Peak Rebellion · gang banter</label><label><input id="rotate" type="checkbox"> Pass the mic around the gang</label><div class="options voices" role="group" aria-label="Banter style"><button data-tone="hype">Hype me up</button><button data-tone="classic">Classic</button><button data-tone="roast">Roast me</button></div>
+  <label><input id="askFirst" type="checkbox"> Start new tabs in Ask the gang</label>
+  <p>Theme</p>
+  <div class="options"><button data-theme="plum">Musor Purple</button><button data-theme="riot">Pink Riot</button><button data-theme="rose">Wild Grape</button><button data-theme="slate">Midnight</button></div>
+  <label><input id="art" type="checkbox"> Show The Rebellious Gang artwork</label>
+  <label><input id="showTime" type="checkbox"> Show clock</label><label><input id="twelve" type="checkbox"> Use 12-hour time</label>
+  <h3>Shortcuts</h3><div id="links"></div>
+  <form id="add"><input required id="title" maxlength="18" placeholder="Name" aria-label="Shortcut name"><input required id="url" maxlength="1024" placeholder="example.com" aria-label="Website address"><button class="solid">Add</button></form>
+  <p id="error" role="alert"></p>
+</dialog>
+<dialog id="welcome" aria-labelledby="headline">
+ <div class="setup-top">
+  <span><img src="mark.svg" alt="">MUSOR &nbsp; / &nbsp; THE REBELLIOUS GANG</span>
+  <button id="skip">Skip setup</button>
+ </div>
+ <div class="meter" aria-hidden="true"></div>
+ <div class="poster"><img src="crew.png" alt="The Rebellious Gang — George Russell, Tux and Weston McKennie"></div>
+ <div class="scene">
+  <div class="byline"><span id="number">01 / 06</span> &nbsp; / &nbsp; <span id="host"></span></div>
+  <h2 id="headline" tabindex="-1">Pick your ringleader.</h2>
+  <p id="cue" aria-live="polite"></p>
+  <section class="stage">
+   <div class="roster" role="group" aria-label="Pick your captain">
+    <button data-lead="0"><small>63 &nbsp; / &nbsp; PIT WALL</small><strong>George Russell</strong><span>“I’ve seen your tab count. We need a two-stop strategy.”</span></button>
+    <button data-lead="1"><small>01 &nbsp; / &nbsp; TERMINAL</small><strong>Tux</strong><span>“I kicked out the sponsors. We’ve got room for a fish tank.”</span></button>
+    <button data-lead="2"><small>08 &nbsp; / &nbsp; MIDFIELD</small><strong>Weston McKennie</strong><span>“First tackle of the season. That video that plays itself.”</span></button>
+   </div>
+   <div class="radio" role="group" aria-label="Who gets the mic?">
+    <button data-radio="solo" id="soloLine">Captain only</button>
+    <button data-radio="relay">Whole gang</button>
+    <button data-radio="off">Radio silence</button>
+   </div>
+   <p id="readback" class="hint" aria-live="polite"></p>
+  </section>
+  <section class="stage" hidden>
+   <div class="manifest">
+    <div class="scanhead"><strong id="found" role="status">Looking for browsers on this computer…</strong><button id="rescan">Scan again</button></div>
+    <div id="sources" role="group" aria-label="Choose a browser to import from"></div>
+    <p>Choose a profile and what to copy in the import window. Bookmarks, history and other options depend on the browser.</p>
+    <button id="bringData">Open import window ↗</button>
+   </div>
+   <p id="importHelp" role="alert" hidden>Couldn’t open the importer. Open Settings and search for “Import browser data”.</p>
+   <p class="hint">Nothing is copied until you confirm. Continue to skip this step. Confirmed imports stay even if you skip setup.</p>
+  </section>
+  <section class="stage" hidden>
+   <div class="roster paints" role="group" aria-label="New tab colour">
+    <button data-paint="plum"><i></i><strong>Musor Purple</strong></button>
+    <button data-paint="riot"><i></i><strong>Pink Riot</strong></button>
+    <button data-paint="rose"><i></i><strong>Wild Grape</strong></button>
+    <button data-paint="slate"><i></i><strong>Midnight</strong></button>
+   </div>
+   <div class="sample" aria-hidden="true"><div class="sampletab"><img src="mark.svg" alt="">Musor &nbsp; ×</div><b>+</b><div class="samplebar">duckduckgo.com</div></div>
+   <p class="hint" id="paintNote" aria-live="polite"></p>
+  </section>
+  <section class="stage" hidden>
+   <div class="roster styles" role="group" aria-label="Banter style">
+    <button data-style="hype"><small>01 / CORNER</small><strong>Hype me up</strong><span>For when the deadline has teeth.</span></button>
+    <button data-style="classic"><small>02 / CLUBHOUSE</small><strong>Classic</strong><span>Dry jokes. Wet penguin.</span></button>
+    <button data-style="roast"><small>03 / AWAY END</small><strong>Roast me</strong><span>The gang has seen your tabs. Allegedly.</span></button>
+   </div>
+   <button id="soundcheck" aria-label="Preview another line"><b id="mic"></b><span id="sampleLine" aria-live="polite"></span><em>Another ↻</em></button>
+   <p class="hint" id="banterHint"></p>
+  </section>
+  <section class="stage" hidden>
+   <div class="lineup">
+    <label><input type="checkbox" id="draftArt">Gang artwork</label>
+    <label><input type="checkbox" id="draftClock">Clock and date</label>
+    <label><input type="checkbox" id="draftF1">Formula 1</label>
+    <label><input type="checkbox" id="draftYT">YouTube</label>
+   </div>
+   <div class="pickrow"><span>New tabs open in</span><div class="radio" role="group" aria-label="Default search mode"><button data-start="web">Web</button><button data-start="ask">Ask the gang</button></div></div>
+   <div class="pickrow" id="timeOptions"><span>Clock format</span><div class="radio" role="group" aria-label="Clock format"><button data-clock="24">24-hour</button><button data-clock="12">12-hour</button></div></div>
+   <p class="hint" id="linkNote"></p>
+  </section>
+  <section class="stage" hidden>
+   <div class="recap">
+    <button data-edit="0"><small>Ringleader</small><strong id="captainRecap"></strong></button>
+    <button data-edit="2"><small>Paint</small><strong id="paintRecap"></strong></button>
+    <button data-edit="3"><small>Mic check</small><strong id="toneRecap"></strong></button>
+    <button data-edit="4"><small>New tab</small><strong id="tabRecap"></strong></button>
+   </div>
+   <p class="hint">Tap a choice to edit it. The gang will pretend this was the plan all along.</p>
+  </section>
+ </div>
+ <div class="launchrow">
+  <button id="back">← Back</button>
+  <span>MUSOR 1.4 &nbsp; / &nbsp; Fictional banter</span>
+  <button id="launch">Continue →</button>
+ </div>
+</dialog>
+</body></html>

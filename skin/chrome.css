@@ -1,0 +1,60 @@
+:root, :root[lwtheme] {
+  color-scheme: dark !important;
+  --toolbox-bgcolor:#100b19!important;
+  --toolbox-textcolor:#e8dbf7!important;
+  --toolbar-bgcolor:#21162e!important;
+  --toolbar-color:#f7edff!important;
+  --toolbar-field-background-color:#130e1e!important;
+  --toolbar-field-focus-background-color:#1b1127!important;
+  --toolbar-field-color:#f8efff!important;
+  --toolbar-field-focus-color:#fff4ff!important;
+  --toolbar-field-border-color:#493054!important;
+  --toolbar-field-focus-border-color:#c990ff!important;
+  --toolbarbutton-icon-fill:#e7cdfb!important;
+  --toolbarbutton-hover-background: #3b2453!important;
+  --toolbarbutton-active-background: #59367c!important;
+  --tab-selected-bgcolor:#442462!important;
+  --tab-selected-textcolor:#fff5ff!important;
+  --tab-selected-outline-color:#9052c0!important;
+  --tab-border-radius:9px!important;
+  --urlbarView-highlight-background:#452a5c!important;
+  --focus-outline-color:#c98bff!important;
+  --link-color:#dbb1ff!important;
+  --panel-background:#21162d!important;
+  --panel-color:#f6efff!important;
+  --panel-border-color:#513466!important;
+}
+#navigator-toolbox, #TabsToolbar {background:#110b1c!important;color:#e5d3fc!important}
+#nav-bar,#PersonalToolbar {background:#21162e!important;color:#f4eaff!important}
+#navigator-toolbox {border-bottom:1px solid #44295a!important}
+.tab-background:is([selected],[visuallyselected]) {background:linear-gradient(110deg,#4e286d,#321e4b)!important;box-shadow:inset 0 2px #ca88ff!important}
+.tab-label {font-weight:500!important}
+#urlbar-background {border-radius:12px!important}
+#urlbar:not([open]) #urlbar-background {background:#140e1f!important; border:1px solid #51345e!important}
+#urlbar[focused] #urlbar-background {outline:1px solid #c57aff!important}
+#firefox-view-button,#wrapper-firefox-view-button {display:none!important}
+#PanelUI-menu-button {color:#d98dff!important}
+
+/* Pink Riot is opt-in. Keeping the browser chrome in sync also works on restart. */
+@media -moz-pref("musor.theme.pink") {
+  :root, :root[lwtheme] {
+    --toolbox-bgcolor:#280d43!important;
+    --toolbar-bgcolor:#481955!important;
+    --toolbar-field-focus-background-color:#260b3a!important;
+    --toolbar-field-focus-border-color:#ff8dcc!important;
+    --urlbarView-highlight-background:#622570!important;
+    --tab-selected-outline-color:#ec70c4!important;
+    --toolbarbutton-hover-background:#6f2879!important;
+    --toolbarbutton-active-background:#8b388b!important;
+    --panel-background:#321143!important;
+    --link-color:#ffaada!important;
+    --focus-outline-color:#fa8bd6!important;
+  }
+  #navigator-toolbox,#TabsToolbar {background:linear-gradient(103deg,#631450,#39115d 49%,#241054)!important;color:#ffe9fb!important}
+  #nav-bar,#PersonalToolbar {background:linear-gradient(110deg,#581647,#411555 48%,#32186a)!important;color:#fff1ff!important}
+  #navigator-toolbox {border-bottom:2px solid #cc579e!important}
+  .tab-background:is([selected],[visuallyselected]) {background:linear-gradient(112deg,#a92270,#7332bc)!important;box-shadow:inset 0 3px #ffa4da!important}
+  #urlbar:not([open]) #urlbar-background {background:#200d32!important;border-color:#994985!important}
+  #urlbar[focused] #urlbar-background {outline-color:#ff87cc!important}
+  #PanelUI-menu-button {color:#ffacdf!important}
+}
